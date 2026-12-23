@@ -164,6 +164,11 @@ body.no-anim .word__in { transform: none; }
 .ft__progress { position: sticky; top: 0; z-index: 5; height: 0; }
 .ft__progress::before { content: ""; position: absolute; top: calc(-1 * clamp(24px,2.2vw,46px)); left: calc(-1 * clamp(24px,2.2vw,46px) + 16px); width: 2px; height: 100svh; background: var(--line-2); }
 .ft__progress span { position: absolute; top: calc(-1 * clamp(24px,2.2vw,46px)); left: calc(-1 * clamp(24px,2.2vw,46px) + 16px); width: 2px; height: 100svh; background: var(--wine); transform: scaleY(0); transform-origin: top; will-change: transform; }
+/* one article per film; only the one matching the reel shows, and it cross-fades when the reel moves on (JS: initFeature).
+   z-index lifts the whole article above the reading rail (5), so a full-bleed image still covers the rail mid-fade */
+.ft { position: relative; z-index: 6; transition: opacity 0.55s var(--ease); }
+.ft[hidden] { display: none; }
+.ft.is-out { opacity: 0; transition-duration: 0.28s; }
 .ft__head { padding-top: clamp(2px,0.6vw,8px); }
 .ft__kicker { display: block; font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wine); }
 /* the featured-film lockup — project type (roman) over name (italic), à la the reference */
@@ -171,9 +176,9 @@ body.no-anim .word__in { transform: none; }
 .ft__type { display: block; font-family: var(--serif); font-weight: 500; font-size: clamp(1.7rem,2.7vw,2.5rem); line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); }
 .ft__name { display: block; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.9rem,3vw,2.8rem); line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); margin-top: 1px; }
 .ft__hero { position: relative; display: block; overflow: hidden; aspect-ratio: 1/1; background: var(--paper-2); margin-top: clamp(26px,3.2vh,44px); }   /* 1/1 = the square Sam & Olivia couple portrait, full-frame */
-.ft__hero img { width: 100%; height: 100%; object-fit: cover; filter: var(--img); transition: transform 1.3s var(--ease); }
+.ft__hero img, .ft__hero video { width: 100%; height: 100%; object-fit: cover; filter: var(--img); transition: transform 1.3s var(--ease); }   /* a still, or a clip of the film (video[data-motion], played by home.js while on screen) */
 .ft__hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(18,8,10,0.55), rgba(18,8,10,0) 38%); }
-@media (hover: hover) { .ft__hero:hover img { transform: scale(1.04); } }
+@media (hover: hover) { .ft__hero:hover img, .ft__hero:hover video { transform: scale(1.04); } }
 .ft__view { position: absolute; right: clamp(12px,1.4vw,18px); bottom: clamp(12px,1.4vw,18px); z-index: 2;
   font-family: var(--sans); font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream); }
 .ft__view i { font-style: normal; display: inline-block; transition: transform 0.45s var(--spring); }
@@ -186,7 +191,7 @@ body.no-anim .word__in { transform: none; }
 .ft__hero--bleed { position: relative; display: block; overflow: hidden; aspect-ratio: auto; height: 52svh; min-height: 320px;
   margin: calc(-1 * clamp(24px,2.2vw,46px)) calc(-1 * clamp(24px,2.2vw,46px)) 0;   /* break out of the column padding → edge to edge */
   background: var(--oxblood); }
-.ft__hero--bleed img { width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
+.ft__hero--bleed img, .ft__hero--bleed video { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center 32%); }   /* --pos, set inline on the link, re-frames a film's cover */
 .ft__hero--bleed::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to top, rgba(18,8,10,0.80) 0%, rgba(18,8,10,0.03) 48%, rgba(18,8,10,0.30) 100%); }
 .ft__hero--bleed .ft__head { position: absolute; z-index: 2; left: clamp(24px,2.2vw,46px); right: clamp(24px,2.2vw,46px); bottom: clamp(20px,2.6vw,34px); padding: 0; }
@@ -206,15 +211,15 @@ body.no-anim .word__in { transform: none; }
 .ft__body > p { font-family: var(--sans); font-size: 11px; line-height: 1.9; color: var(--ink-2); margin-bottom: clamp(14px,1.5vw,20px); }
 .ft__body .ft__lead { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(1.25rem,1.6vw,1.6rem); line-height: 1.3; color: var(--ink); margin-bottom: clamp(18px,2vh,26px); }
 .ft__shot { overflow: hidden; margin: clamp(26px,3.2vh,42px) 0; }
-.ft__shot img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; filter: var(--img); transition: transform 1.3s var(--ease); }
-@media (hover: hover) { .ft__shot:hover img { transform: scale(1.03); } }
+.ft__shot img, .ft__shot video { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; object-position: var(--pos, center); filter: var(--img); transition: transform 1.3s var(--ease); }
+@media (hover: hover) { .ft__shot:hover img, .ft__shot:hover video { transform: scale(1.03); } }
 .ft__shot figcaption { margin-top: 10px; font-family: var(--sans); font-size: 9.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
 .ft__body .ft__sign { font-family: var(--serif); font-style: italic; font-size: 13px; color: var(--ink-3); margin-top: clamp(20px,2.4vh,30px); padding-bottom: clamp(30px,5vh,64px); }
 .ft__shot--tall img { aspect-ratio: 2/3; }   /* the Sam & Olivia portrait shows full-frame, uncropped */
 
 /* the "Behind the camera" still fills its section full-bleed like the cover above; the body bar peeks below to keep inviting the scroll */
 .ft__shot--fill { position: relative; z-index: 6; margin: clamp(18px,2.2vh,28px) calc(-1 * clamp(24px,2.2vw,46px)); }
-.ft__shot--fill img { width: 100%; height: auto; aspect-ratio: 3/2; object-position: center; }   /* native 3/2 full-bleed → full frame, the person shooting stays in view (no side-crop) */
+.ft__shot--fill img, .ft__shot--fill video { width: 100%; height: auto; aspect-ratio: 3/2; object-position: var(--pos, center); }   /* native 3/2 full-bleed → full frame, the person shooting stays in view (no side-crop) */
 .ft__shot--fill::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(18,8,10,0.58), rgba(18,8,10,0) 36%); }
 .ft__shot--fill figcaption { position: absolute; z-index: 2; left: clamp(24px,2.2vw,46px); bottom: clamp(14px,1.6vw,20px); margin: 0; color: var(--cream); }
 
@@ -235,7 +240,7 @@ body.no-anim .word__in { transform: none; }
   scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; }
 .reel__track::-webkit-scrollbar { width: 0; height: 0; display: none; }
 .wed { position: relative; flex: 0 0 100%; height: 100%; overflow: hidden; scroll-snap-align: start; }
-.wed__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--img); }
+.wed__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center); filter: var(--img); }
 .wed__scrim { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to top, rgba(20,8,11,0.82) 0%, rgba(20,8,11,0.06) 42%, rgba(20,8,11,0.34) 100%); }
 .wed__overlay { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: space-between;

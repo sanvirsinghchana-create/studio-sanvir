@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/home.css?v=36" />
+  <link rel="stylesheet" href="assets/css/home.css?v=39" />
   <script>(function(d){var h=d.documentElement;try{h.classList.add('is-intro');
     setTimeout(function(){h.classList.remove('is-intro');},7000);                                  /* backstop: never trap the columns hidden */
     setTimeout(function(){var l=d.getElementById('loader');if(l){l.classList.add('is-done');setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l);},950);}},7400);  /* backstop: never trap the overlay */
@@ -213,57 +213,216 @@
       </div>
     </aside>
 
-    <!-- 2 · THE FEATURE — a Vogue-style written piece (most writing) ------- -->
+    <!-- 2 · THE FEATURE — a Vogue-style written piece for the film showing in the reel (most writing) -->
     <article class="col col--feature" data-col id="feature" aria-label="Featured film">
       <div class="ft__progress" aria-hidden="true"><span data-progress></span></div>
 
-      <div class="ft__cover">
-        <a class="ft__hero ft__hero--bleed" href="films/memories-of-tuscany.html" data-clip>
-          <img src="assets/img/full/sam-olivia-look.jpg" width="1400" height="1400" alt="Sam &amp; Olivia, face to face in the Tuscan light" loading="lazy" />
-          <span class="ft__view">Watch the film <i>↗</i></span>
-          <header class="ft__head">
-            <span class="ft__kicker">Featured Film</span>
-            <h2 class="ft__title">
-              <span class="ft__type">Wedding Film</span>
-              <span class="ft__name" data-split>Memories of Tuscany</span>
-            </h2>
-          </header>
-        </a>
+      <!-- One article per film, in the same order as the reel on the right. Only one shows at a time:
+           home.js (initFeature) swaps to the article of whichever film the reel is on. A new film needs both
+           a <section class="ft" data-feature hidden> here and an <article class="wed"> in the reel. -->
+      <!-- 01 · Memories of Tuscany -->
+      <section class="ft" data-feature aria-label="Memories of Tuscany">
+        <div class="ft__cover">
+          <a class="ft__hero ft__hero--bleed" href="films/memories-of-tuscany.html" data-clip>
+            <img src="assets/img/full/sam-olivia-look.jpg" width="1400" height="1400" alt="Sam &amp; Olivia, face to face in the Tuscan light" loading="lazy" />
+            <span class="ft__view">Watch the film <i>↗</i></span>
+            <header class="ft__head">
+              <span class="ft__kicker">Featured Film</span>
+              <h2 class="ft__title">
+                <span class="ft__type">Wedding Film</span>
+                <span class="ft__name" data-split>Memories of Tuscany</span>
+              </h2>
+            </header>
+          </a>
 
-        <div class="ft__coverfoot">
-          <div class="ft__coverwrite" data-reveal>
-            <p class="ft__coupleline">Sam &amp; Olivia</p>
-            <p class="ft__placeline">Tuscany, Italy · Kodak 16mm</p>
+          <div class="ft__coverfoot">
+            <div class="ft__coverwrite" data-reveal>
+              <p class="ft__coupleline">Sam &amp; Olivia</p>
+              <p class="ft__placeline">Tuscany, Italy · Kodak 16mm</p>
+            </div>
+            <span class="ft__cue" aria-hidden="true">Scroll<i></i></span>
           </div>
-          <span class="ft__cue" aria-hidden="true">Scroll<i></i></span>
         </div>
-      </div>
 
-      <figure class="ft__shot ft__shot--fill" data-clip>
-        <img src="assets/img/full/q-846.jpg" width="1800" height="1200" alt="Sanvir Chana filming Sam &amp; Olivia on a Bolex 16mm camera" loading="lazy" />
-        <figcaption>Behind the camera, Tuscany.</figcaption>
-      </figure>
-
-      <div class="ft__body">
-        <p class="ft__lead" data-reveal>Some weddings you photograph. A few you sit inside, and let happen.</p>
-        <p data-reveal>Sam and Olivia were married over two unhurried days in the Tuscan hills, all of it shot on 16mm — three rolls a day, never more. The format asks a certain patience of you: you stop chasing every moment and begin waiting for the right one.</p>
-
-        <figure class="ft__shot ft__shot--tall" data-clip>
-          <img src="assets/img/full/sam-olivia-pellicano.jpg" width="1200" height="1798" alt="Sam &amp; Olivia outside Hotel Il Pellicano" loading="lazy" />
-          <figcaption>Sam &amp; Olivia, Tuscany</figcaption>
+        <figure class="ft__shot ft__shot--fill" data-clip>
+          <img src="assets/img/full/q-846.jpg" width="1800" height="1200" alt="Sanvir Chana filming Sam &amp; Olivia on a Bolex 16mm camera" loading="lazy" />
+          <figcaption>Behind the camera, Tuscany.</figcaption>
         </figure>
 
-        <p data-reveal>There is something Kodak film does that nothing else will. It flatters no one and forgives everyone — the afternoon light came through the grain like honey and held its warmth into the last of the evening.</p>
-        <p data-reveal>There are no second takes. The crank turns, the magazine empties, and whatever happened in those thirty seconds is the only version there will ever be. The film is as singular as the day it remembers.</p>
+        <div class="ft__body">
+          <p class="ft__lead" data-reveal>Some weddings you photograph. A few you sit inside, and let happen.</p>
+          <p data-reveal>Sam and Olivia were married over two unhurried days in the Tuscan hills, all of it shot on 16mm — three rolls a day, never more. The format asks a certain patience of you: you stop chasing every moment and begin waiting for the right one.</p>
 
-        <figure class="ft__shot" data-clip>
-          <img src="assets/img/full/m-863.jpg" width="1800" height="1200" alt="Golden-hour celebration in the courtyard" loading="lazy" />
-          <figcaption>Golden hour, somewhere past the speeches.</figcaption>
+          <figure class="ft__shot ft__shot--tall" data-clip>
+            <img src="assets/img/full/sam-olivia-pellicano.jpg" width="1200" height="1798" alt="Sam &amp; Olivia outside Hotel Il Pellicano" loading="lazy" />
+            <figcaption>Sam &amp; Olivia, Tuscany</figcaption>
+          </figure>
+
+          <p data-reveal>There is something Kodak film does that nothing else will. It flatters no one and forgives everyone — the afternoon light came through the grain like honey and held its warmth into the last of the evening.</p>
+          <p data-reveal>There are no second takes. The crank turns, the magazine empties, and whatever happened in those thirty seconds is the only version there will ever be. The film is as singular as the day it remembers.</p>
+
+          <figure class="ft__shot" data-clip>
+            <img src="assets/img/full/m-863.jpg" width="1800" height="1200" alt="Golden-hour celebration in the courtyard" loading="lazy" />
+            <figcaption>Golden hour, somewhere past the speeches.</figcaption>
+          </figure>
+
+          <p data-reveal>Marcus Herne scored it afterward — a piece written for the two of them alone. We finished as the music found the picture, the courtyard full, Sam and Olivia somewhere in the middle of it.</p>
+          <p class="ft__sign" data-reveal>— Sanvir Chana</p>
+        </div>
+      </section>
+
+      <!-- 02 · Monica &amp; Brian -->
+      <section class="ft" data-feature hidden aria-label="Monica &amp; Brian">
+        <div class="ft__cover">
+          <a class="ft__hero ft__hero--bleed" href="films/monica-and-brian.html" data-clip style="--pos: 18% 30%">
+            <video data-motion muted loop playsinline preload="none" width="946" height="720" poster="assets/img/full/monica-brian-bride.jpg" data-hd="assets/video/monica-brian-bride-4k.mp4" aria-label="Monica in red velvet and gold, Brian just behind her"><source src="assets/video/monica-brian-bride.mp4" type="video/mp4" /></video>
+            <span class="ft__view">Watch the film <i>↗</i></span>
+            <header class="ft__head">
+              <span class="ft__kicker">Featured Film</span>
+              <h2 class="ft__title">
+                <span class="ft__type">Wedding Film</span>
+                <span class="ft__name" data-split>Monica &amp; Brian</span>
+              </h2>
+            </header>
+          </a>
+
+          <div class="ft__coverfoot">
+            <div class="ft__coverwrite" data-reveal>
+              <p class="ft__coupleline">An Anand Karaj</p>
+              <p class="ft__placeline">Kodak 16mm</p>
+            </div>
+            <span class="ft__cue" aria-hidden="true">Scroll<i></i></span>
+          </div>
+        </div>
+
+        <figure class="ft__shot ft__shot--fill" data-clip>
+          <video data-motion muted loop playsinline preload="none" width="946" height="720" poster="assets/img/full/monica-brian-baraat.jpg" data-hd="assets/video/monica-brian-baraat-4k.mp4" aria-label="The baraat: Brian in an ivory sherwani and red turban, family dancing around him beside the dhol"><source src="assets/video/monica-brian-baraat.mp4" type="video/mp4" /></video>
+          <figcaption>The baraat.</figcaption>
         </figure>
 
-        <p data-reveal>Marcus Herne scored it afterward — a piece written for the two of them alone. We finished as the music found the picture, the courtyard full, Sam and Olivia somewhere in the middle of it.</p>
-        <p class="ft__sign" data-reveal>— Sanvir Chana</p>
-      </div>
+        <div class="ft__body">
+          <p class="ft__lead" data-reveal>Before the drums and the red turbans, a house full of family and a bowl of rose petals.</p>
+          <p data-reveal>Monica and Brian's wedding moved the way a Punjabi wedding does, from room to room and one generation to the next. It began at home, with milk and rose petals and everyone who mattered close by. There was a night of dancing in a hall hung with chandeliers, a baraat led in by the dhol, and then the gurdwara, and the Anand Karaj. All of it shot on 16mm.</p>
+
+          <figure class="ft__shot" data-clip>
+            <video data-motion muted loop playsinline preload="none" width="946" height="720" poster="assets/img/full/monica-brian-house.jpg" data-hd="assets/video/monica-brian-house-4k.mp4" aria-label="Monica in a lime green lehenga, smiling, outside the house"><source src="assets/video/monica-brian-house.mp4" type="video/mp4" /></video>
+            <figcaption>Monica, at the house.</figcaption>
+          </figure>
+
+          <p data-reveal>Film loves colour like this. Lime green against a wall of ivy, a turban the red of pomegranate, gold thread catching what little light a grey day had to give. Kodak stock holds all of it without raising its voice.</p>
+          <p data-reveal>And there are no second takes at a baraat. The dhol starts, the family dances him in, and the camera runs until the roll is out. Whatever was in front of the lens is the only version there will ever be: pearls being fixed to his turban, an arm in the air, the whole crowd moving.</p>
+
+          <figure class="ft__shot" data-clip>
+            <video data-motion muted loop playsinline preload="none" width="946" height="720" poster="assets/img/full/monica-brian-anand-karaj.jpg" data-hd="assets/video/monica-brian-anand-karaj-4k.mp4" aria-label="Monica, veiled in red, at the Anand Karaj in the gurdwara"><source src="assets/video/monica-brian-anand-karaj.mp4" type="video/mp4" /></video>
+            <figcaption>The Anand Karaj.</figcaption>
+          </figure>
+
+          <p data-reveal>Marcus Herne wrote the score afterward, a piece of music for Monica and Brian alone. It carries the film from the quiet of the house to the last of the dancing.</p>
+          <p class="ft__sign" data-reveal>— Sanvir Chana</p>
+        </div>
+      </section>
+
+      <!-- 03 · Marissa &amp; Sid -->
+      <section class="ft" data-feature hidden aria-label="Marissa &amp; Sid">
+        <div class="ft__cover">
+          <a class="ft__hero ft__hero--bleed" href="films/marissa-and-sid.html" data-clip>
+            <video data-motion muted loop playsinline preload="none" width="986" height="720" poster="assets/img/full/marissa-sid-aisle.jpg" data-hd="assets/video/marissa-sid-aisle-4k.mp4" aria-label="Marissa &amp; Sid walking back up the aisle, her bouquet in the air, petals falling"><source src="assets/video/marissa-sid-aisle.mp4" type="video/mp4" /></video>
+            <span class="ft__view">Watch the film <i>↗</i></span>
+            <header class="ft__head">
+              <span class="ft__kicker">Featured Film</span>
+              <h2 class="ft__title">
+                <span class="ft__type">Wedding Film</span>
+                <span class="ft__name" data-split>Marissa &amp; Sid</span>
+              </h2>
+            </header>
+          </a>
+
+          <div class="ft__coverfoot">
+            <div class="ft__coverwrite" data-reveal>
+              <p class="ft__coupleline">Siena, Tuscany</p>
+              <p class="ft__placeline">Italy · Kodak 16mm</p>
+            </div>
+            <span class="ft__cue" aria-hidden="true">Scroll<i></i></span>
+          </div>
+        </div>
+
+        <figure class="ft__shot ft__shot--fill" data-clip>
+          <video data-motion muted loop playsinline preload="none" width="986" height="720" poster="assets/img/full/marissa-sid-hills.jpg" data-hd="assets/video/marissa-sid-hills-4k.mp4" aria-label="A farmhouse ringed with cypress in the hills outside Siena, in black and white"><source src="assets/video/marissa-sid-hills.mp4" type="video/mp4" /></video>
+          <figcaption>The hills outside Siena.</figcaption>
+        </figure>
+
+        <div class="ft__body">
+          <p class="ft__lead" data-reveal>Marigolds and cypress, turmeric and a white dress. Two ways of marrying, under one Tuscan sky.</p>
+          <p data-reveal>Marissa and Sid were married in the hills outside Siena, among stone houses and cypress, over days that each had their own colour. A dinner as the sun went down. A haldi under the trees. A mandap strung with marigolds, and then an aisle with the hills behind it. All of it shot on 16mm.</p>
+
+          <figure class="ft__shot" data-clip>
+            <video data-motion muted loop playsinline preload="none" width="986" height="720" poster="assets/img/full/marissa-sid-haldi.jpg" data-hd="assets/video/marissa-sid-haldi-4k.mp4" aria-label="Marissa at her haldi, turmeric on her face, beneath garlands of marigold"><source src="assets/video/marissa-sid-haldi.mp4" type="video/mp4" /></video>
+            <figcaption>The haldi, under the trees.</figcaption>
+          </figure>
+
+          <p data-reveal>Tuscan light does half the work, if you let it. On Kodak stock the evenings came through soft and amber, the afternoons bright and hard, and the black and white rolls held the quiet in between: bangles, a curtain, an afternoon by the pool.</p>
+          <p data-reveal>Two ceremonies, and still only one version of each. Film gives you no second takes. The spring winds down, the roll runs out, and whatever happened in front of the lens is all there will ever be: turmeric on her cheek, garlands, petals coming down as they walked back up the aisle.</p>
+
+          <figure class="ft__shot" data-clip>
+            <video data-motion muted loop playsinline preload="none" width="986" height="720" poster="assets/img/full/marissa-sid-dance.jpg" data-hd="assets/video/marissa-sid-dance-4k.mp4" aria-label="Marissa &amp; Sid dancing under strings of lights, their guests around them"><source src="assets/video/marissa-sid-dance.mp4" type="video/mp4" /></video>
+            <figcaption>Late, under the lights.</figcaption>
+          </figure>
+
+          <p data-reveal>Marcus Herne wrote the score afterward, a piece of music for Marissa and Sid alone. It closes where the film does, with the two of them against the last of the sun.</p>
+          <p class="ft__sign" data-reveal>— Sanvir Chana</p>
+        </div>
+      </section>
+
+      <!-- 04 · From Paris with Love -->
+      <section class="ft" data-feature hidden aria-label="From Paris with Love">
+        <div class="ft__cover">
+          <a class="ft__hero ft__hero--bleed" href="films/from-paris-with-love.html" data-clip style="--pos: 56% 34%">
+            <img src="assets/img/full/anoop-rasans-pose.jpg" width="1500" height="1139" alt="Anoop &amp; Rasans, a portrait in black and white" loading="lazy" />
+            <span class="ft__view">Watch the film <i>↗</i></span>
+            <header class="ft__head">
+              <span class="ft__kicker">Featured Film</span>
+              <h2 class="ft__title">
+                <span class="ft__type">A Love Story</span>
+                <span class="ft__name" data-split>From Paris with Love</span>
+              </h2>
+            </header>
+          </a>
+
+          <div class="ft__coverfoot">
+            <div class="ft__coverwrite" data-reveal>
+              <p class="ft__coupleline">Anoop &amp; Rasans</p>
+              <p class="ft__placeline">Paris, France · Kodak 16mm</p>
+            </div>
+            <span class="ft__cue" aria-hidden="true">Scroll<i></i></span>
+          </div>
+        </div>
+
+        <figure class="ft__shot ft__shot--fill" data-clip>
+          <img src="assets/img/full/anoop-rasans-profile.jpg" width="1500" height="1139" alt="Anoop &amp; Rasans in profile by a Parisian window" loading="lazy" />
+          <figcaption>Somewhere over the rooftops.</figcaption>
+        </figure>
+
+        <div class="ft__body">
+          <p class="ft__lead" data-reveal>A city that has watched a million love stories, and one more it had not seen before.</p>
+          <p data-reveal>A stylised film made purely for the two of them, two days in Paris given over to their love story, made to show Anoop and Rasans together as a couple for the world to see. All of it caught on 16mm. Film slows you down in a city that never does, so you stop reaching for every corner and begin holding the ones that matter.</p>
+
+          <figure class="ft__shot" data-clip>
+            <img src="assets/img/full/anoop-rasans-windows.jpg" width="1500" height="1139" alt="Anoop &amp; Rasans by the window, Paris" loading="lazy" />
+            <figcaption>Morning, before the city was awake.</figcaption>
+          </figure>
+
+          <p data-reveal>Kodak stock does something to Paris light that digital cannot reach. It softened the stone and warmed the evening, and held the colour of the two of them right through to the last frame on the roll.</p>
+          <p data-reveal>There are no second takes on film. The crank turns, the magazine empties, and what happened in those thirty seconds is the only version there will ever be, which is exactly the promise of it. Singular, like the two of them.</p>
+
+          <figure class="ft__shot" data-clip>
+            <img src="assets/img/full/anoop-rasans-hand.jpg" width="1500" height="1139" alt="A hand at the window" loading="lazy" />
+            <figcaption>Holding the ones that matter.</figcaption>
+          </figure>
+
+          <p data-reveal>Marcus Herne wrote the score afterward, a piece for Anoop and Rasans alone. The picture found the music somewhere over the rooftops, and the film was finished.</p>
+          <p class="ft__sign" data-reveal>— Sanvir Chana</p>
+        </div>
+      </section>
     </article>
 
     <!-- 3 · THE FILMS — each wedding plays full-bleed; scroll SIDEWAYS to the next -->
@@ -273,7 +432,7 @@
           <video class="wed__vid" muted loop playsinline preload="auto" poster="assets/img/full/sam-olivia-poster.jpg"><source src="assets/video/sam-olivia.mp4" type="video/mp4" /></video>
           <div class="wed__scrim" aria-hidden="true"></div>
           <a class="wed__overlay" href="films/memories-of-tuscany.html">
-            <span class="wed__no">01 / 02</span>
+            <span class="wed__no">01 / 04</span>
             <div class="wed__lower">
               <p class="wed__where">Memories of Tuscany · Italy</p>
               <h2 class="wed__couple" data-split>Sam &amp; Olivia</h2>
@@ -283,10 +442,36 @@
         </article>
 
         <article class="wed">
+          <video class="wed__vid" muted loop playsinline preload="none" width="1066" height="810" poster="assets/img/full/monica-brian-poster.jpg" data-hd="assets/video/monica-brian-4k.mp4"><source src="assets/video/monica-brian.mp4" type="video/mp4" /></video>
+          <div class="wed__scrim" aria-hidden="true"></div>
+          <a class="wed__overlay" href="films/monica-and-brian.html">
+            <span class="wed__no">02 / 04</span>
+            <div class="wed__lower">
+              <p class="wed__where">An Anand Karaj</p>
+              <h2 class="wed__couple" data-split>Monica &amp; Brian</h2>
+              <span class="wed__view">Watch the film <i>→</i></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="wed">
+          <video class="wed__vid" muted loop playsinline preload="none" width="1110" height="810" poster="assets/img/full/marissa-sid-poster.jpg" data-hd="assets/video/marissa-sid-4k.mp4"><source src="assets/video/marissa-sid.mp4" type="video/mp4" /></video>
+          <div class="wed__scrim" aria-hidden="true"></div>
+          <a class="wed__overlay" href="films/marissa-and-sid.html">
+            <span class="wed__no">03 / 04</span>
+            <div class="wed__lower">
+              <p class="wed__where">Siena, Tuscany · Italy</p>
+              <h2 class="wed__couple" data-split>Marissa &amp; Sid</h2>
+              <span class="wed__view">Watch the film <i>→</i></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="wed">
           <video class="wed__vid" muted loop playsinline preload="none" poster="assets/img/full/anoop-rasans-poster.jpg"><source src="assets/video/anoop-rasans.mp4" type="video/mp4" /></video>
           <div class="wed__scrim" aria-hidden="true"></div>
           <a class="wed__overlay" href="films/from-paris-with-love.html">
-            <span class="wed__no">02 / 02</span>
+            <span class="wed__no">04 / 04</span>
             <div class="wed__lower">
               <p class="wed__where">From Paris with Love · France</p>
               <h2 class="wed__couple" data-split>Anoop &amp; Rasans</h2>
@@ -304,6 +489,6 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="assets/js/home.js?v=11" defer></script>
+  <script src="assets/js/home.js?v=15" defer></script>
 </body>
 </html>

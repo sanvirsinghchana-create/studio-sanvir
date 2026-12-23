@@ -21,8 +21,13 @@
 /site/assets/img/*.jpeg
 !/site/assets/img/logo-sanvir-chana.png
 
-# Unused / placeholder videos — the site references only sam-olivia.mp4 and anoop-rasans.mp4
+# Unused / placeholder videos — only the clips the site references are published:
+# each film's loop, plus the moving images cut for its page (see tools/cut-clips.sh)
 /site/assets/video/*.mp4
 !/site/assets/video/sam-olivia.mp4
 !/site/assets/video/anoop-rasans.mp4
+!/site/assets/video/marissa-sid.mp4
+!/site/assets/video/marissa-sid-*.mp4
+!/site/assets/video/monica-brian.mp4
+!/site/assets/video/monica-brian-*.mp4
 /site/assets/video/*.sb-*

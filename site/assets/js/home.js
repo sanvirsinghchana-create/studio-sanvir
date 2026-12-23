@@ -64,11 +64,83 @@
     document.querySelectorAll(".col").forEach(function (el) { el.addEventListener("scroll", onScroll, { passive: true }); });
   }
 
+  /* ---- which file a clip plays ----
+          Every clip of the newer films exists twice: the light H.264 file in its <source>, and a 4K (HEVC) file
+          named in data-hd. Everything plays in 4K on a wide screen whose browser says it can decode it smoothly;
+          phones, struggling or data-saving connections and older browsers get the light file. Decided once per
+          clip, just before it first loads. */
+  var hd = { ok: false, ready: null };
+  function initRenditions() {
+    if (typeof Promise === "undefined") { hd.ready = { then: function (f) { f(false); } }; return; }
+    var no = function () { hd.ready = Promise.resolve(false); };
+    var conn = navigator.connection || {};
+    if (!window.matchMedia("(min-width: 1000px)").matches) return no();                       // phones keep the light files
+    if (conn.saveData || /2g|3g/.test(conn.effectiveType || "") || (conn.downlink && conn.downlink < 5)) return no();
+    var type = 'video/mp4; codecs="hvc1.1.6.L153.B0"';
+    var probe = document.createElement("video");
+    if (!probe.canPlayType || !probe.canPlayType(type)) return no();
+    var mc = navigator.mediaCapabilities;
+    hd.ready = ((mc && mc.decodingInfo)
+      ? mc.decodingInfo({ type: "file", video: { contentType: type, width: 2962, height: 2160, bitrate: 10000000, framerate: 25 } })
+          .then(function (r) { return !!(r && r.supported && r.smooth); }, function () { return true; })
+      : Promise.resolve(true)
+    ).then(function (ok) { hd.ok = ok; return ok; });
+  }
+  function pickRendition(v) {
+    if (v.__picked) return; v.__picked = true;
+    var src = v.getAttribute("data-hd");
+    if (!src || !hd.ok) return;
+    var light = function () {                                                                // any trouble → back to the light file
+      if (!v.__hd) return; v.__hd = false;
+      v.removeAttribute("src"); v.load();
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    };
+    var stalls = 0;
+    v.addEventListener("error", light);
+    v.addEventListener("waiting", function () { if (v.__hd && ++stalls >= 4) { hd.ok = false; light(); } });   // the connection can't keep up with 4K
+    v.__hd = true;
+    v.src = src;
+  }
+
+  /* ---- moving images: every clip cut from a film (heroes, figures, the homepage articles) plays while on screen ----
+          <video data-motion> carries a poster — the clip's first frame — and no autoplay, so nothing is fetched until
+          it comes into view, and it pauses again once it leaves. Reduced motion → the posters stay as stills. */
+  function initMotion() {
+    var clips = Array.prototype.slice.call(document.querySelectorAll("video[data-motion]"));
+    if (!clips.length || reduce) return;
+    var play = function (v) {
+      if (!v.paused) return;
+      pickRendition(v);
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    };
+    var onScreen = function (v) {
+      var r = v.getBoundingClientRect();
+      if (!r.width || !r.height) return false;                                             // inside an article that isn't showing
+      var top = 0, bottom = window.innerHeight, left = 0, right = window.innerWidth;
+      var box = v.closest ? v.closest(".col") : null;                                      // the homepage columns scroll on their own
+      if (box) { var b = box.getBoundingClientRect(); top = Math.max(top, b.top); bottom = Math.min(bottom, b.bottom); left = Math.max(left, b.left); right = Math.min(right, b.right); }
+      var h = Math.min(r.bottom, bottom) - Math.max(r.top, top), w = Math.min(r.right, right) - Math.max(r.left, left);
+      return h > Math.min(r.height * 0.25, 90) && w > Math.min(r.width * 0.25, 90);
+    };
+    var sweep = function () {
+      var away = document.hidden;                                                          // tab in the background → everything rests
+      clips.forEach(function (v) { if (!away && onScreen(v)) play(v); else if (!v.paused) v.pause(); });
+    };
+    var queued = false;
+    var tick = function () { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; sweep(); }); };
+    document.addEventListener("scroll", tick, { passive: true, capture: true });           // capture → the columns' own scrolling too
+    window.addEventListener("resize", tick);
+    window.addEventListener("load", tick);
+    document.addEventListener("visibilitychange", tick);
+    if (hasIO) { var io = new IntersectionObserver(tick, { threshold: [0, 0.25, 0.6] }); clips.forEach(function (v) { io.observe(v); }); }
+    sweep();                                                                               // whatever is on screen at load starts now, not a frame later
+  }
+
   /* ---- wedding films play while in view (each fills its section) ---- */
   function initFilms() {
     if (reduce) return;
     var play = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
-    var warm = function (v) { if (v.getAttribute("preload") === "none") { v.preload = "auto"; try { v.load(); } catch (e) {} } };
+    var warm = function (v) { pickRendition(v); if (v.getAttribute("preload") === "none") { v.preload = "auto"; try { v.load(); } catch (e) {} } };
     var vids = document.querySelectorAll(".wed__vid");
     if (!hasIO) { vids.forEach(function (v) { warm(v); play(v); }); return; }
     var io = new IntersectionObserver(function (ents) {
@@ -79,6 +151,62 @@
       });
     }, { threshold: 0.4 });
     vids.forEach(function (v) { io.observe(v); });
+  }
+
+  /* ---- the featured article (middle) follows whichever film the reel (right) is on ----
+          One <section data-feature> per film, in reel order; only one shows. When the reel moves on, the
+          article fades out, the next takes its place from the top, and plays its entrance again. */
+  var showFeature = function () {};        // set by initFeature; the reel calls it with the film's index
+  function initFeature() {
+    var col = document.querySelector(".col--feature");
+    var items = col ? Array.prototype.slice.call(col.querySelectorAll("[data-feature]")) : [];
+    if (items.length < 2) return;
+
+    var side = window.matchMedia("(min-width: 1041px)");   // only while the columns sit side by side — stacked, the article is above the reel, out of sight
+    var replay = !reduce && hasIO;                          // the reveal sweep is running, so an article can play its entrance again
+    var FADE = reduce ? 0 : 280;                            // matches .ft.is-out in home.css
+    var current = 0, want = 0, timer = null;
+    items.forEach(function (el, k) { if (!el.hidden) current = want = k; });
+
+    var rewind = function (el) {
+      if (!replay) return;
+      el.querySelectorAll("[data-reveal], [data-clip], [data-split]").forEach(function (n) { n.classList.remove("in"); });
+    };
+    var swap = function () {
+      timer = null;
+      var from = items[current], to = items[want];
+      from.hidden = true; from.classList.remove("is-out"); rewind(from);
+      current = want;
+      to.classList.add("is-out"); to.hidden = false;
+      col.scrollTop = 0;                                    // every article opens from its cover
+      void to.offsetWidth;                                  // commit the shown-but-clear state, then let it fade up
+      to.classList.remove("is-out");
+      col.dispatchEvent(new Event("scroll"));               // run the reveal sweep + reading rail for the new article
+    };
+    var sync = function () {
+      if (!side.matches || timer || want === current) return;
+      items[current].classList.add("is-out");
+      timer = window.setTimeout(swap, FADE);                // a film passed over mid-fade is skipped: swap() lands on the latest
+    };
+    showFeature = function (i) {
+      if (i < 0 || i >= items.length) return;
+      want = i; sync();
+    };
+    if (side.addEventListener) side.addEventListener("change", sync); else side.addListener(sync);
+
+    /* fetch the other films' opening images once the page has settled, so a swap never opens on a blank cover */
+    var warm = function () {
+      if (!side.matches) return;
+      items.forEach(function (el, k) {
+        if (k === current) return;
+        el.querySelectorAll(".ft__cover img, .ft__cover video, .ft__shot--fill img, .ft__shot--fill video").forEach(function (m) {
+          var src = m.getAttribute("poster") || m.getAttribute("src");                    // a clip's poster is its first frame
+          if (src) new Image().src = src;
+        });
+      });
+    };
+    if (document.readyState === "complete") window.setTimeout(warm, 1500);
+    else window.addEventListener("load", function () { window.setTimeout(warm, 1500); });
   }
 
   /* ---- the films reel scrolls SIDEWAYS — one wedding per gesture, smoothly paged ---- */
@@ -107,6 +235,7 @@
       idx = i;
       dots.forEach(function (d, di) { d.classList.toggle("is-on", di === i); });
       reel.classList.add("reel--moved");   // retire the scroll hint after the first move
+      showFeature(i);                      // the written piece in the middle follows the film
     }
     function animateTo(target) {
       var start = track.scrollLeft, dist = target - start;
@@ -356,7 +485,8 @@
 
   function boot() {
     if (!hasGSAP) document.body.classList.add("no-anim");
-    initSplit(); initYear(); initReveals(); initFilms(); initReelScroll(); initProgress(); initMagnetic(); initCursor(); initExpand(); initRecord();
+    initSplit(); initYear(); initReveals(); initRenditions(); initFeature(); initReelScroll(); initProgress(); initMagnetic(); initCursor(); initExpand(); initRecord();
+    hd.ready.then(function () { initFilms(); initMotion(); });   // clips start once we know which rendition this visitor gets
     initLoader(revealColumns);   // plays the opening titles, then hands off to the column reveal
   }
 
